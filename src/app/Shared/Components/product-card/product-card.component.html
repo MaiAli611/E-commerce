@@ -1,0 +1,27 @@
+<div [routerLink]="['/productDetailes', product()._id]" class="bg-neutral-primary-soft block pb-0 p-3 border border-default rounded-base shadow-xs overflow-hidden group cursor-pointer">
+    <img class="rounded-base" [src]="product().imageCover" [alt]="product().title" />
+
+
+  <div  class="mt-6 mb-2">
+      <span class="text-xs text-green-700"> {{product().category.name}}</span>
+      <h2 class=" text-base font-semibold tracking-tight text-heading">
+        {{product().title.split(' ').slice(0,2).join('')}}
+      </h2>
+    </div>
+
+    <div class="flex justify-between items-center">
+      <span class="text-xs text-gray-600">{{product().price}}EGP</span>
+      <span>
+        <i class="fa-solid fa-star text-yellow-400"></i>
+        {{product().ratingsAverage}}
+      </span>
+    </div>
+
+  
+
+
+<button (click)="addProductToCart(product()._id);$event.stopPropagation()" class="btn-main group-hover:translate-y-0 duration-600  w-full translate-y-full cursor-pointer ">
+    + {{"Add" |translate}} {{"To" |translate}} {{"Cart" |translate}} 
+</button>
+
+  </div>

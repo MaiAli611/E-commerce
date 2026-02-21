@@ -1,0 +1,48 @@
+@if(resetCodeFlag){
+<section class="w-3/4 mx-auto">
+    @if (errMsg()) {
+    <div class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+      <p>{{ errMsg() }}</p>
+    </div>
+  }
+  <form [formGroup]="resetCodeForm" (ngSubmit)="submitresetCodeForm()">
+    <label for="input-group-1" class="block mb-4 text-sm font-medium text-heading text-green-700"
+      >Code :</label
+    >
+    <div class="relative">
+      <input
+        formControlName="resetCode"
+        type="text"
+        id="input-group-1"
+        class="block w-full ps-9 pe-3 py-2.5 border border-default-medium text-heading text-sm rounded-base focus:ring-green-700 focus:border-green-700 shadow-xs placeholder:text-body"
+      />
+
+      @if (resetCodeForm.get('resetCode')?.errors && resetCodeForm.get('resetCode')?.touched) {
+        <div
+          class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+          role="alert"
+        >
+          @if (resetCodeForm.get('resetCode')?.errors?.['required']) {
+            <p>resetCode is required. Please,Enter Your resetCode!</p>
+          } @else if (resetCodeForm.get('resetCode')?.errors?.['pattern']) {
+            <p>resetCode is not valid!</p>
+          }
+        </div>
+      }
+    </div>
+    <button [disabled]="resetCodeForm.invalid" class="btn-main mt-4 block ms-auto">
+      @if (isLoading()) {
+        <span><i class="fa-solid fa-spinner fa-spin"></i></span>
+      } @else {
+        <span>Submit</span>
+      }
+    </button>
+  </form>
+</section>
+}
+
+@if(resetNewPasswordFlag){
+<app-resetnewpassword></app-resetnewpassword>
+}
+
+

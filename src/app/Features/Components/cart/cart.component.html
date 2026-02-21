@@ -1,0 +1,50 @@
+<section
+  class="w-3/4 mx-auto mt-11 mb-6 p-6 bg-neutral-primary-soft border border-default rounded-base shadow-xs"
+>
+  <div class="flex items-center justify-between mb-4">
+    <div>
+      <h1 class="text-xl font-semibold leading-none pb-6 text-green-700">Your Shoping Cart :</h1>
+      <p class="text-base text-green-700">Total Cart Price : {{ cartData().totalCartPrice }} EGP</p>
+    </div>
+
+    <button (click)="clearCart()" class="btn-main duration-500">Clear all</button>
+  </div>
+  <div class="flow-root">
+    <ul role="list" class="divide-y divide-default">
+      @for (item of cartData().products; track $index) {
+        <li class="py-4 sm:py-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-10">
+              <div class="shrink-0">
+                <img
+                  class="w-30 h-30 object-contain"
+                  [src]="item.product.imageCover"
+                  [alt]="item.product.title"
+                />
+              </div>
+              <div>
+                <div class="min-w-0 ms-2 mb-1">
+                  <h2 class="font-medium text-heading truncate">
+                    {{ item.product.title }}
+                  </h2>
+                  <p class="text-sm text-green-700 truncate">price : {{ item.price }}</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="inline-flex items-center font-medium text-heading pb-6">
+                <button (click)="updateProductCartCount(item.product._id, item.count=item.count+1)" class="bg-green-700 text-white cursor-pointer px-2 py-1 rounded">+</button>
+                <span class="px-2">{{ item.count }}</span>
+                <button (click)="updateProductCartCount(item.product._id, item.count=item.count-1)" class="bg-red-700 text-white cursor-pointer px-2 py-1 rounded">-</button>
+              </div>
+              <button (click)="removeSpecificProductFromCart(item.product._id)" class="cursor-pointer  block pe-5  duration-300">
+                <i class="fa-solid fa-trash text-green-700" ></i>Remove
+              </button>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+    <button [routerLink]="['/ShippingAddress', cartData()._id]" class="btn-main duration-300 ms-auto block">Order Now</button>
+  </div>
+</section>
